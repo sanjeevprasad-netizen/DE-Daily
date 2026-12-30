@@ -1,0 +1,19 @@
+services:
+  postgres:
+    image: postgres:16-alpine
+    container_name: retailco-pg
+    environment:
+      POSTGRES_USER: ${PG_USER:-retail}
+      POSTGRES_PASSWORD: ${PG_PASSWORD:?set PG_PASSWORD in .env}
+      POSTGRES_DB: ${PG_DB:-retailco}
+    ports:
+      - "127.0.0.1:${PG_PORT:-5433}:5432"
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+      - ./sql/001_ddl.sql:/docker-entrypoint-initdb.d/001_ddl.sql:ro
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${PG_USER:-retail} -d ${PG_DB:-retailco}"]
+      interval: 3s
+      retries: 20
+volumes:
+  pgdata:

@@ -1,0 +1,165 @@
+{
+  "orders": [
+    {
+      "order_id": "AE-9001",
+      "order_date": "2026-11-24T01:30:00+04:00",
+      "country": "AE",
+      "store": {
+        "id": "9001",
+        "name": "Dubai Mall"
+      },
+      "customer": {
+        "id": "C-5501",
+        "name": "A. Rahman"
+      },
+      "order_total": 412.75,
+      "line_items": [
+        {
+          "sku": "SKU-DATES-1KG",
+          "qty": 3,
+          "unit_price": 55.25
+        },
+        {
+          "sku": "SKU-COFFEE-250G",
+          "qty": 2,
+          "unit_price": 123.0
+        }
+      ]
+    },
+    {
+      "order_id": "AE-9002",
+      "order_date": "2026-11-24T14:05:00+04:00",
+      "country": "AE",
+      "store": {
+        "id": "9002",
+        "name": "Marina Walk"
+      },
+      "customer": {
+        "id": "C-5502",
+        "name": "L. Haddad"
+      },
+      "order_total": 96.0,
+      "line_items": [
+        {
+          "sku": "SKU-WATER-6PK",
+          "qty": 4,
+          "unit_price": 24.0
+        }
+      ]
+    },
+    {
+      "order_id": "AE-9003",
+      "order_date": "2026-11-24T19:45:00+04:00",
+      "country": "SA",
+      "store": {
+        "id": "7501",
+        "name": "Riyadh Park"
+      },
+      "customer": {
+        "id": "C-5503",
+        "name": "M. Otaibi"
+      },
+      "order_total": 220.0,
+      "line_items": [
+        {
+          "sku": "SKU-DATES-1KG",
+          "qty": 2,
+          "unit_price": 55.0
+        },
+        {
+          "sku": "SKU-WATER-6PK",
+          "qty": 1,
+          "unit_price": 24.0
+        },
+        {
+          "sku": "SKU-COFFEE-250G",
+          "qty": 1,
+          "unit_price": 110.0
+        }
+      ]
+    },
+    {
+      "order_id": "AE-9004",
+      "order_date": "2026-11-24T11:00:00+04:00",
+      "country": "AE",
+      "store": {
+        "id": "9001",
+        "name": "Dubai Mall"
+      },
+      "customer": {
+        "id": "C-5504",
+        "name": "S. Nasser"
+      },
+      "order_total": 55.25,
+      "line_items": [
+        {
+          "sku": "SKU-DATES-1KG",
+          "qty": 0,
+          "unit_price": 55.25
+        },
+        {
+          "sku": "SKU-WATER-6PK",
+          "qty": 2,
+          "unit_price": 24.0
+        }
+      ]
+    },
+    {
+      "order_id": "AE-9005",
+      "order_date": "2026-11-24T08:20:00+04:00",
+      "country": "AE",
+      "store": {
+        "id": "9999",
+        "name": "Ghost Store"
+      },
+      "customer": {
+        "id": "C-5505",
+        "name": "R. Khoury"
+      },
+      "order_total": 48.0,
+      "line_items": [
+        {
+          "sku": "SKU-WATER-6PK",
+          "qty": 2,
+          "unit_price": 24.0
+        }
+      ]
+    },
+    {
+      "order_id": "AE-9006",
+      "order_date": "2026-11-24T16:10:00+04:00",
+      "country": "AE",
+      "store": {
+        "id": "9002",
+        "name": "Marina Walk"
+      },
+      "customer": {
+        "id": "C-5506",
+        "name": "F. Zaabi"
+      },
+      "order_total": 110.0,
+      "line_items": [
+        {
+          "sku": null,
+          "qty": 1,
+          "unit_price": 110.0
+        }
+      ]
+    },
+    {
+      "order_id": "AE-9007",
+      "order_date": "2026-11-24T20:00:00+04:00",
+      "country": "AE",
+      "store": {
+        "id": "9001",
+        "name": "Dubai Mall"
+      },
+      "customer": {
+        "id": "C-5507",
+        "name": "H. Balushi"
+      },
+      "order_total": 0.0,
+      "line_items": []
+    }
+  ]
+}

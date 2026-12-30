@@ -1,0 +1,89 @@
+# RetailCo daily sales ingestion — configuration
+#
+# Everything here varies between environments or is a business rule someone
+# non-technical might change. Processing LOGIC lives in code; the DATE lives on
+# the CLI (--date), because it changes every run.
+#
+# Paths are relative to the project root. Run commands from DAY_1/.
+
+run:
+  # Rows per chunk when streaming large CSVs (memory is bounded by this, not file size).
+  chunk_size: 100000
+
+paths:
+  input_dir: "data"
+  store_master: "data/store_master.xlsx"     # .csv also works (chosen by extension)
+  output_clean: "output/clean"
+  output_rejected: "output/rejected"
+
+sources:
+  india:
+    format: csv
+    # {date} is substituted with the --date argument as YYYYMMDD.
+    # A PATTERN, not a filename — so this config never changes daily.
+    pattern: "sales_orders_{date}.csv"
+    encoding: "utf-8"
+    date_format: "%d/%m/%Y"                  # README §4.1 — DD/MM, never let pandas guess
+    na_values: ["NULL", "N/A", ""]           # README §4.3 — "NULL" is a STRING in this file
+    column_map:                              # source header -> contract column
+      OrderID: order_id
+      LineNo: order_line_id
+      OrderDt: order_date
+      StoreCode: store_id
+      SKU: sku
+      Qty: quantity
+      Price: unit_price
+      Country: country_code
+
+  uae:
+    format: json
+    pattern: "sales_orders_{date}.json"
+    root_key: "orders"                       # the list lives under this top-level key
+    # Business date = the LOCAL calendar date at the store (README 4.4).
+    # One file carries two countries, so the timezone is keyed by country,
+    # not by source: AE is UTC+4, SA is UTC+3.
+    timezone_by_country:
+      AE: "Asia/Dubai"
+      SA: "Asia/Riyadh"
+    default_timezone: "UTC"
+    record_path: "line_items"                # the array that explodes into rows
+    # Order-level fields carried down onto every line row.
+    # NOTE: order_total is deliberately absent — README §3.2 (non-additive at line grain).
+    meta_fields:
+      - order_id
+      - order_date
+      - country
+      - ["store", "id"]
+    column_map:
+      sku: sku
+      qty: quantity
+      unit_price: unit_price
+      country: country_code
+      store.id: store_id
+
+validation:
+  # Read straight out of README §2 — every "mandatory" row lands here.
+  mandatory_fields:
+    - order_id
+    - order_line_id
+    - order_date
+    - store_id
+    - country_code
+    - sku
+    - quantity
+  # QUOTED. Unquoted NO would parse as boolean false in YAML 1.1 (the Norway problem).
+  allowed_countries: ["IN", "AE", "SA"]
+  min_quantity: 1
+  min_unit_price: 0
+  allow_future_dates: false
+
+output:
+  format: parquet
+  compression: snappy
+  # Hive-style folders: country=IN/dt=2026-11-24/. The partition column is
+  # encoded in the PATH and dropped from the file -- that is the point.
+  partition_by: ["country", "dt"]
+  # overwrite_partition = delete the target partition dir, then write.
+  # This is what makes re-runs idempotent. See README §6 / Block 8.
+  write_mode: overwrite_partition
+  rejected_format: csv                       # csv so rejects are easy to eyeball in the demo

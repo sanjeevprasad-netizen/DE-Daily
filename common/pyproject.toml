@@ -1,0 +1,10 @@
+[project]
+name = "de-common"
+version = "0.1.0"
+description = "Shared logging + config helpers for the DE training pipelines (Day 1, Day 2, ...)"
+requires-python = ">=3.12"
+dependencies = ["pyyaml>=6.0"]
+
+[build-system]
+requires = ["uv_build>=0.13.9,<0.14.0"]
+build-backend = "uv_build"

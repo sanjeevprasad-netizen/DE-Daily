@@ -1,0 +1,33 @@
+# Day 2 config. Secrets are ${ENV} references, resolved from the environment / .env at load time.
+api:
+  base_url: "${API_BASE_URL:-http://127.0.0.1:8099}"
+  token_path: "/oauth/token"
+  client_id: "${API_CLIENT_ID}"
+  client_secret: "${API_CLIENT_SECRET}"
+  page_size: 50
+  timeout_seconds: 10
+  rate_limit_per_minute: 60          # client paces itself below the server limit
+  token_refresh_margin_seconds: 60   # refresh this long before expiry
+  retry:
+    max_retries: 5                   # after 5 retries the run fails cleanly
+    base_delay_seconds: 0.5          # 0.5, 1, 2, 4, 8 (+ jitter), or Retry-After if sent
+    max_delay_seconds: 30
+
+database:
+  host: "${PG_HOST:-127.0.0.1}"
+  port: "${PG_PORT:-5433}"
+  dbname: "${PG_DB:-retailco}"
+  user: "${PG_USER}"
+  password: "${PG_PASSWORD}"
+
+paths:
+  raw_dir: "raw/api"                 # raw/api/<entity>/dt=<date>/<run_id>.jsonl
+
+entities:
+  orders:
+    endpoint: "/orders"
+  customers:
+    endpoint: "/customers"
+
+# First-ever run (no watermark yet) pulls everything after this instant.
+initial_watermark: "1970-01-01T00:00:00+00:00"
